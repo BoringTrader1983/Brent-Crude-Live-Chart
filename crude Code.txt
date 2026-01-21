@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brent Crude Live Chart</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0f0f0f;
+    }
+    #tradingview_chart {
+      height: 100vh; /* full viewport height */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TradingView Widget BEGIN -->
+  <div class="tradingview-widget-container">
+    <div id="tradingview_chart"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script type="text/javascript">
+      new TradingView.widget({
+        autosize: true,
+        symbol: "OANDA:BCOUSD", // Brent Crude
+        interval: "15",          // 15-min candles
+        timezone: "Etc/UTC",
+        theme: "dark",
+        style: "1",
+        locale: "en",
+        toolbar_bg: "#1e1e1e",
+        enable_publishing: false,
+        allow_symbol_change: true,
+        container_id: "tradingview_chart"
+      });
+    </script>
+  </div>
+  <!-- TradingView Widget END -->
+
+</body>
+</html>
